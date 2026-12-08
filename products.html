@@ -16,6 +16,30 @@
     .bottom{margin-top:54px;padding:30px;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px}.bottom h2{margin:0;font-size:25px;letter-spacing:-.04em}.bottom p{margin:7px 0 0;color:var(--muted);font-size:13px}.button{display:inline-block;background:var(--accent);color:#15180f;padding:12px 17px;font-size:12px;font-weight:850;white-space:nowrap}
     footer{border-top:1px solid var(--line);padding:24px 0;color:#777b84;font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px}
     @media(max-width:760px){.grid{grid-template-columns:1fr}.item{min-height:290px}.art{height:155px}.bottom{align-items:flex-start;flex-direction:column}.foot{flex-direction:column}main{padding-top:55px}}
+  
+    /* Refined, calm and accessible visual direction */
+    :root{--bg:#f5f3ed;--panel:#fffefa;--text:#202923;--muted:#626d65;--line:rgba(32,41,35,.14);--accent:#315b4a}
+    body{background:var(--bg);color:var(--text)}
+    header{background:rgba(250,249,245,.95);border-bottom-color:var(--line)}
+    .brand{color:#202923}.brand b{border-color:var(--accent);color:var(--accent);border-radius:50%}
+    .back{color:#566259}.back:hover{color:var(--accent)}
+    .eyebrow,.tag{color:var(--accent)}
+    .intro,.item p,.bottom p{color:var(--muted)}
+    .notice{border-color:rgba(49,91,74,.24);background:#e9eee7;color:#34483a;border-radius:12px}
+    .grid{gap:20px}
+    .item{background:var(--panel);border-color:var(--line);border-radius:18px;box-shadow:0 8px 26px rgba(32,41,35,.035);padding:22px}
+    .item:hover{border-color:rgba(49,91,74,.4);box-shadow:0 14px 32px rgba(32,41,35,.07)}
+    .art{background:radial-gradient(circle,#e5ebe2 0,transparent 70%);border-radius:12px}
+    .object{background:linear-gradient(140deg,#e1e8dc,#8fa58e 48%,#425d4a);box-shadow:15px 20px 30px rgba(32,41,35,.17)}
+    .object.utility{background:repeating-linear-gradient(90deg,#dce4d5 0 5px,#91a48d 5px 10px)}
+    .status{color:#526057;border-top-color:var(--line)}
+    .bottom{background:#e9eee7;border-color:var(--line);border-radius:18px}
+    .button{background:var(--accent);color:white;border-radius:999px;padding:13px 21px}
+    .button:hover{background:#244638}
+    footer{border-top-color:var(--line);color:#68736b}
+    a:focus-visible{outline:3px solid #a15f36;outline-offset:4px}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
   </style>
 </head>
 <body>
