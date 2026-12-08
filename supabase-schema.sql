@@ -1,4 +1,4 @@
--- 3-ND Projeckts: initial Supabase schema
+-- 3-ND Projects: initial Supabase schema
 -- Run only in a new Supabase project after reviewing the schema.
 -- Never put the service_role key in browser code or GitHub.
 
