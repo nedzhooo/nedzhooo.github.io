@@ -1,4 +1,4 @@
-# 3-ND Projeckts — Admin foundation
+# 3-ND Projects — Admin foundation
 
 ## Files
 - admin.html: visual prototype with clearly labelled sample data. It is not authenticated and must not be used for real customer data.
