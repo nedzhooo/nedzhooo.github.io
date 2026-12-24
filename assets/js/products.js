@@ -1,10 +1,7 @@
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-// Publishable key: предназначен е за използване в браузъра.
-// Достъпът до данните се контролира от RLS политиките в Supabase.
+// Зареждане на публичния каталог чрез Supabase REST API.
+// Използва се само publishable key; достъпът се ограничава от RLS.
 const SUPABASE_URL = 'https://nvvatnxfweytzafaovqn.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ORsqz6yoBFl9PY2XylvJow_Y_37KrTR';
-const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
@@ -29,7 +26,7 @@ function formatPrice(value, currency = 'EUR') {
 
 function renderProducts(products) {
   if (!products.length) {
-    statusEl.textContent = 'Все още няма публикувани продукти. Разгледай нашите продуктови направления по-долу.';
+    statusEl.textContent = 'Все още няма публикувани продукти. Можеш да разгледаш продуктовите направления по-долу.';
     return;
   }
 
@@ -62,17 +59,32 @@ async function loadProducts() {
   if (!statusEl || !gridEl) return;
 
   try {
-    const { data, error } = await supabase
-      .from('products')
-      .select('id, name, description, sku, price, stock_quantity, image_url')
-      .eq('is_active', true)
-      .order('created_at', { ascending: false });
+    const endpoint = new URL(`${SUPABASE_URL}/rest/v1/products`);
+    endpoint.search = new URLSearchParams({
+      select: 'id,name,description,sku,price,stock_quantity,image_url',
+      is_active: 'eq.true',
+      order: 'created_at.desc'
+    }).toString();
 
-    if (error) throw error;
-    renderProducts(data || []);
+    const response = await fetch(endpoint, {
+      method: 'GET',
+      headers: {
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+        Accept: 'application/json'
+      }
+    });
+
+    if (!response.ok) {
+      const details = await response.text();
+      throw new Error(`Supabase HTTP ${response.status}: ${details.slice(0, 240)}`);
+    }
+
+    const products = await response.json();
+    renderProducts(Array.isArray(products) ? products : []);
   } catch (error) {
-    console.error('Supabase products error:', error);
-    statusEl.textContent = 'В момента не можем да заредим каталога. Моля, опитай отново по-късно.';
+    console.error('Supabase catalogue error:', error);
+    statusEl.textContent = 'Каталогът не може да се зареди в момента. Провери връзката с базата или публичните RLS права.';
   }
 }
 
